@@ -1,0 +1,49 @@
+name: Build & Release Android APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+      - name: Install dependencies & build web bundle
+        run: |
+          npm install
+          npm run build
+      - name: Initialize & build Android APK via Capacitor
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Rename APK artifact
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk ibrahim-labs-open-world.apk
+      - name: Attach APK to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ibrahim-labs-open-world.apk
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibrahim-labs-open-world-apk
+          path: ibrahim-labs-open-world.apk

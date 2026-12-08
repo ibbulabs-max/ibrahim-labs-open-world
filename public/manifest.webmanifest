@@ -1,0 +1,18 @@
+{
+  "name": "Ibrahim Labs Open World",
+  "short_name": "Open World",
+  "description": "3D open-world exploration game with drivable EV rover, quests, and mini-map by Ibrahim Labs.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b132b",
+  "theme_color": "#007AFF",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "appId": "com.ibrahimlabs.openworld",
+  "appName": "Ibrahim Labs Open World",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}
